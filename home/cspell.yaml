@@ -7,6 +7,7 @@ words:
   - chrono
   - devbox
   - fkey
+  - ideoj
   - interactor
   - kagisuru
   - kagisuru
@@ -24,18 +25,18 @@ words:
   - postgrest
   - posthog
   - ratatui
-  - shadcn
   - serde
+  - shadcn
   - sonner
   - sqlx
-  - supabase
-  - supabase
   - stylesheet
-  - thiserror
+  - supabase
+  - supabase
   - tauri
+  - thiserror
   - turso
-  - usecase
   - unlocker
+  - usecase
   - valibot
   - vim
   - zettelkasten
