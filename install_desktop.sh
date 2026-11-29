@@ -28,12 +28,12 @@ link "$DOTFILES/config/xremap.yml" "$HOME/.config/xremap.yml"
 if [ -x "$HOME/.local/bin/xremap" ]; then
     if ! cmp -s "$HOME/.local/bin/xremap" /usr/local/bin/xremap; then
         sudo install -m 755 "$HOME/.local/bin/xremap" /usr/local/bin/xremap
-        sudo restorecon /usr/local/bin/xremap
+        if command -v restorecon >/dev/null; then sudo restorecon /usr/local/bin/xremap; fi
     fi
     if [ -L /etc/systemd/system/xremap.service ] || ! cmp -s "$DOTFILES/service/xremap.service" /etc/systemd/system/xremap.service; then
         sudo rm -f /etc/systemd/system/xremap.service /etc/systemd/system/default.target.wants/xremap.service
         sudo install -m 644 "$DOTFILES/service/xremap.service" /etc/systemd/system/xremap.service
-        sudo restorecon /etc/systemd/system/xremap.service
+        if command -v restorecon >/dev/null; then sudo restorecon /etc/systemd/system/xremap.service; fi
         sudo systemctl daemon-reload
     fi
     sudo systemctl enable xremap.service
