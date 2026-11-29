@@ -1,4 +1,14 @@
 modmap:
+  - name: Kensington trackball buttons
+    remap:
+      # BTN_LEFT: BTN_RIGHT
+      # BTN_RIGHT: BTN_LEFT
+      BTN_MIDDLE: BTN_SIDE
+      BTN_SIDE: BTN_EXTRA
+    device:
+      only:
+        - "Kensington Expert Wireless TB Mouse"
+        - "ExpertBT3.0 Mouse"
   - name: Default
     remap:
       LeftCtrl: LeftAlt

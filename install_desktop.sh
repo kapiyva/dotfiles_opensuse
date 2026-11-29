@@ -52,6 +52,3 @@ if [ ! -x "$HOME/.local/bin/zellij" ]; then
     echo "Please install zellij to ~/.local/bin: https://github.com/zellij-org/zellij/releases"
 fi
 link "$DOTFILES/config/zellij.kdl" "$HOME/.config/zellij/config.kdl"
-
-# profile config
-append_line "xinput set-button-map 'Kensington Expert Wireless TB Mouse' 1 8 3 4 5 6 7 9 10 11 12" "$HOME/.profile"
