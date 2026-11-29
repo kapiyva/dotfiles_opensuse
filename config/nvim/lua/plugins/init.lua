@@ -149,8 +149,9 @@ require("lazy").setup({
   -- highlight
   {
     "nvim-treesitter/nvim-treesitter",
-    event = "UIEnter",
-    run = ":TSUpdate",
+    branch = "main",
+    event = { "BufReadPre", "BufNewFile" },
+    build = ":TSUpdate",
     config = function()
       require("plugins.treesitter")
     end,
@@ -202,13 +203,44 @@ require("lazy").setup({
 
   -- word jump
   {
-    "phaazon/hop.nvim",
+    "folke/flash.nvim",
     event = "VeryLazy",
-    config = function()
-      require("plugins.hop")
-    end,
+    opts = {},
+    keys = {
+      {
+        "s",
+        mode = { "n", "x", "o" },
+        function()
+          require("flash").jump()
+        end,
+        desc = "Flash",
+      },
+      {
+        "S",
+        mode = { "n", "o" },
+        function()
+          require("flash").treesitter()
+        end,
+        desc = "Flash Treesitter",
+      },
+      {
+        "r",
+        mode = "o",
+        function()
+          require("flash").remote()
+        end,
+        desc = "Remote Flash",
+      },
+      {
+        "R",
+        mode = { "o", "x" },
+        function()
+          require("flash").treesitter_search()
+        end,
+        desc = "Treesitter Search",
+      },
+    },
   },
-
   -- add/delete/change surrounding pairs
   {
     "kylechui/nvim-surround",
