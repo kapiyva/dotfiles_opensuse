@@ -1,7 +1,7 @@
 # system
 alias update='sudo zypper up -y'
 alias xremap='sudo systemctl restart xremap.service'
-alias xremap-fix='sudo systemctl daemon-reload && sudo systemctl start xremap.service'
+alias xremap-fix='sudo systemctl daemon-reload && sudo systemctl restart xremap.service'
 alias supabase-schema-update='npm run supabase db reset && npm run supabase db lint && npm run --silent supabase gen types typescript -s public --local > lib/supabase/.generated.ts && npx prettier -w .'
 
 # vim
@@ -22,3 +22,6 @@ alias gc='git commit -m'
 alias gpsh='git push'
 alias gp='git pull'
 alias gd='git diff'
+
+# machine-local aliases (not in dotfiles)
+test -s ~/.alias.local && . ~/.alias.local || true
