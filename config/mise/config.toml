@@ -1,2 +1,18 @@
+# Global tools (linked to ~/.config/mise). Desktop-only tools live in
+# config.desktop.toml, which mise loads when the "desktop" env is selected.
 [tools]
-node = '23'
+neovim = "latest"
+eza = "latest"
+bat = "latest"
+starship = "latest"
+ripgrep = "latest"
+lazygit = "latest"
+zoxide = "latest"
+fd = "latest"
+node = "24"
+python = "3.11"
+rust = "stable"
+usage = "latest"
+"npm:cspell" = "latest"
+doppler = "latest"
+turso = "latest"

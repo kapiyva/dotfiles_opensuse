@@ -1,0 +1,7 @@
+# Desktop-only tools. Loaded when MISE_ENV includes "desktop"
+# (bootstrap.sh --desktop writes that to miserc.local.toml).
+[tools]
+zellij = "latest"
+"cargo:alacritty" = "latest"
+# Copied to /usr/local/bin by the post-tools hook in mise.desktop.toml (SELinux).
+"github:xremap/xremap" = { version = "latest", asset_pattern = "xremap-linux-x86_64-kde.zip" }
