@@ -1,2 +1,5 @@
 [battery]
 disabled = true
+
+[gcloud]
+disabled = true
