@@ -17,6 +17,8 @@
 "~/.config/zellij/config.kdl" = { source = "config/zellij.kdl" }
 # fcitx5 (flatpak) input method env on Plasma Wayland
 "~/.config/plasma-workspace/env/fcitx5.sh" = { source = "config/plasma-env-fcitx5.sh" }
+# mise shims on the session PATH for GUI launchers (e.g. Alacritty.desktop)
+"~/.config/plasma-workspace/env/mise.sh" = { source = "config/plasma-env-mise.sh" }
 
 # xremap runs as a root system service. SELinux (enforcing since Leap 16) blocks
 # systemd from reading unit files or executing binaries under $HOME, so both are
