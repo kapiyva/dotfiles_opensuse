@@ -1,0 +1,16 @@
+# Machine setup for this dotfiles repo: run `mise -C ~/dotfiles bootstrap`.
+# Tools are declared in config/mise/config.toml (linked to ~/.config/mise).
+# Desktop-only setup lives in mise.desktop.toml.
+
+[bootstrap.packages]
+"zypper:sqlite3" = "latest"
+
+[dotfiles]
+"~/.config/mise" = { source = "config/mise" }
+"~/.bashrc" = { source = "home/bashrc" }
+"~/.alias" = { source = "home/alias" }
+"~/.gitconfig" = { source = "home/gitconfig" }
+"~/.cspell.yaml" = { source = "home/cspell.yaml" }
+"~/.config/nvim" = { source = "config/nvim" }
+"~/.config/lazygit" = { source = "config/lazygit" }
+"~/.config/starship.toml" = { source = "config/starship.toml" }

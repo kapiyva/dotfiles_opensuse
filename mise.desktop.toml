@@ -1,0 +1,47 @@
+# Desktop-only setup. Loaded when MISE_ENV includes "desktop".
+
+[bootstrap.packages]
+# build deps for cargo:alacritty (packages are installed before tools)
+"zypper:cmake" = "latest"
+"zypper:gcc-c++" = "latest"
+"zypper:pkgconf" = "latest"
+"zypper:freetype2-devel" = "latest"
+"zypper:fontconfig-devel" = "latest"
+"zypper:libxcb-devel" = "latest"
+"zypper:libxkbcommon-devel" = "latest"
+
+[dotfiles]
+"~/.inputrc" = { source = "home/inputrc" }
+"~/.config/xremap.yml" = { source = "config/xremap.yml" }
+"~/.config/alacritty/alacritty.toml" = { source = "config/alacritty.toml" }
+"~/.config/zellij/config.kdl" = { source = "config/zellij.kdl" }
+# fcitx5 (flatpak) input method env on Plasma Wayland
+"~/.config/plasma-workspace/env/fcitx5.sh" = { source = "config/plasma-env-fcitx5.sh" }
+
+# xremap runs as a root system service. SELinux (enforcing since Leap 16) blocks
+# systemd from reading unit files or executing binaries under $HOME, so both are
+# copied to system locations instead of linked.
+[bootstrap.files."/etc/systemd/system/xremap.service"]
+source = "./service/xremap.service"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.services.xremap]
+state = "unchanged"
+enabled = true
+
+# The xremap binary is installed by mise in the tools step, which runs after
+# [bootstrap.files], so copy it from a hook instead.
+[bootstrap.hooks.post-tools]
+description = "install xremap to /usr/local/bin"
+run = '''
+set -eu
+src="$(mise which xremap)"
+if ! cmp -s "$src" /usr/local/bin/xremap; then
+  sudo install -m 755 "$src" /usr/local/bin/xremap
+fi
+if command -v restorecon >/dev/null; then
+  sudo restorecon /usr/local/bin/xremap /etc/systemd/system/xremap.service
+fi
+'''
