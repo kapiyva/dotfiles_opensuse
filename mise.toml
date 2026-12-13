@@ -14,3 +14,4 @@
 "~/.config/nvim" = { source = "config/nvim" }
 "~/.config/lazygit" = { source = "config/lazygit" }
 "~/.config/starship.toml" = { source = "config/starship.toml" }
+"~/.claude/CLAUDE.md" = { source = "home/claude/CLAUDE.md" }
