@@ -11,8 +11,7 @@ github cli をインストール
 ブートストラップを実行（mise をインストールし、`mise bootstrap` を実行する）  
 `~/dotfiles/bootstrap.sh`（デスクトップの場合は `~/dotfiles/bootstrap.sh --desktop`）
 
-既存の `~/.bashrc` などがリンク先と衝突すると停止するので、中身を確認してから
-`mise -C ~/dotfiles dot apply --force` で上書きするか、退避してから再実行する。
+リンク先に既存の `~/.bashrc` などがあれば確認なしで上書きする。
 
 # 構成
 

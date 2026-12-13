@@ -18,4 +18,4 @@ if [ "${1:-}" = "--desktop" ]; then
     export MISE_ENV=desktop
 fi
 
-"$MISE" -C "$DOTFILES" bootstrap
+"$MISE" -C "$DOTFILES" bootstrap --force-dotfiles
