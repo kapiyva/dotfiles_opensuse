@@ -304,7 +304,6 @@ require("lazy").setup({
     config = function()
       require("plugins.barbar")
     end,
-    version = "^1.0.0",
   },
 
   -- display lsp loading state
