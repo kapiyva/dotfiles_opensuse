@@ -10,6 +10,7 @@
 "~/.bashrc" = { source = "home/bashrc" }
 "~/.alias" = { source = "home/alias" }
 "~/.gitconfig" = { source = "home/gitconfig" }
+"~/.gnupg/gpg-agent.conf" = { source = "home/gnupg/gpg-agent.conf" }
 "~/.cspell.yaml" = { source = "home/cspell.yaml" }
 "~/.config/nvim" = { source = "config/nvim" }
 "~/.config/lazygit" = { source = "config/lazygit" }
